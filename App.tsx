@@ -29,25 +29,41 @@ const socialLinks = [
 ];
 
 const skills = [
-    { name: "React / Next.js", icon: <Code size={32} /> },
-    { name: "TypeScript", icon: <Code size={32} /> },
+    { name: "Java", icon: <Code size={32} /> },
+    { name: "JavaScript", icon: <Code size={32} /> },
+    { name: "React", icon: <Code size={32} /> },
     { name: "Node.js", icon: <Code size={32} /> },
-    { name: "Python", icon: <Code size={32} /> },
-    { name: "GenAI & LLMs", icon: <Bot size={32} /> },
-    { name: "LangChain", icon: <Cpu size={32} /> },
+    { name: "Express", icon: <Code size={32} /> },
+    { name: "MongoDB", icon: <Database size={32} /> },
+    { name: "MySQL", icon: <Database size={32} /> },
+    { name: "RESTful APIs", icon: <Cloud size={32} /> },
     { name: "Firebase", icon: <Database size={32} /> },
-    { name: "Cloud Platforms", icon: <Cloud size={32} /> },
-    { name: "CI/CD", icon: <Rocket size={32} /> },
-    { name: "Tailwind CSS", icon: <Code size={32} /> },
+    { name: "Git / GitHub", icon: <Github size={32} /> },
 ];
 
 const projects = [
     {
-        title: "AI-Powered Code Reviewer",
-        description: "A VS Code extension that uses a fine-tuned LLM to provide real-time code suggestions and identify potential bugs, improving code quality and developer productivity.",
-        tags: ["VS Code Extension", "TypeScript", "Fine-tuned LLM", "GenAI"],
+        title: "SkillUp - Full Stack Ed-Tech Platform",
+        description: "Built a scalable online learning platform enabling course creation, enrollment, secure payments, progress tracking, and instructor analytics. (Oct 2025)",
+        tags: ["MERN", "JWT", "AI LLM", "REST APIs", "React", "Node.js", "MongoDB"],
         link: "#",
-        repo: "#"
+        repo: "https://github.com/Aadarshh09/SkillUp.git",
+        contributions: [
+          "Built MERN stack ed-tech platform with JWT authentication and role-based dashboards, designing 10+ RESTful API endpoints.",
+          "Integrated AI-powered virtual tutor using a pre-trained LLM, resolving 85% of student queries automatically.",
+        ]
+    },
+
+    {
+        title: "Food App - Team Lead",
+        description: "Developed a full-featured Android food ordering application connecting customers with 10+ local restaurants, reducing customer wait times by 20%, and supporting multiple ordering and delivery workflows. (Apr 2024)",
+        tags: ["Android Studio", "Java", "REST APIs", "SQL"],
+        link: "#",
+        repo: "https://github.com/Aadarshh09/Food_Application.git",
+        contributions: [
+          "Led a team of 4 developers — designed frontend interfaces, implemented backend services and REST API integrations, and managed database operations.",
+          "Implemented dine-in, scheduled takeaway, and instant pickup features with restaurant-managed delivery, improving operational flexibility."
+        ]
     },
     {
         title: "This Portfolio Website",
@@ -61,7 +77,7 @@ const projects = [
         description: "A cross-platform mobile app that uses OCR to automatically scan receipts and categorize expenses, simplifying personal finance management.",
         tags: ["React Native", "Firebase", "Google Cloud Vision", "OCR"],
         link: "#",
-        repo: "#"
+        repo: "https://github.com/Aadarshh09/Expensely.git"
     }
 ];
 
@@ -149,7 +165,7 @@ const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white font-sans selection:bg-cyan-500/30">
+    <div className="min-h-screen bg-[var(--bg-900)] text-white font-sans selection:bg-[var(--neon-cyan)]/30 relative overflow-hidden">
       {/* Background Effects */}
       <div className="bg-container">
         <div className="bg-gradient"></div>
@@ -159,9 +175,9 @@ const App: React.FC = () => {
 
       {/* Navigation */}
       <nav id="navbar" className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'scrolled' : ''}`}>
-        <div className="nav-container max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
-          <h1 className="logo text-2xl font-bold bg-gradient-to-r from-cyan-400 to-cyan-400 bg-clip-text text-transparent">
-            Adarsh Singh
+        <div className="nav-container max-w-7xl mx-auto px-6 py-3 flex justify-between items-center glass">
+          <h1 className="logo text-2xl font-display font-bold neon">
+            Aadarshh
           </h1>
           
           <div className="hidden md:flex gap-8">
@@ -176,17 +192,18 @@ const App: React.FC = () => {
             ))}
           </div>
 
-          <button className="md:hidden text-cyan-400" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <button aria-label="Toggle navigation" aria-expanded={isMenuOpen} aria-controls="mobile-menu" className="md:hidden text-cyan-400" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
         {isMenuOpen && (
-          <div className="md:hidden mobile-menu active">
+          <div id="mobile-menu" role="menu" aria-label="Mobile navigation" className="md:hidden mobile-menu active">
             {navLinks.map((item) => (
               <button 
                 key={item} 
+                role="menuitem"
                 onClick={() => scrollToSection(item)}
-                className="mobile-link"
+                className="mobile-link focus-ring"
               >
                 {item}
               </button>
@@ -198,23 +215,23 @@ const App: React.FC = () => {
       {/* Hero Section */}
       <section id="home" ref={sectionRefs.home} className="hero-section min-h-screen flex items-center justify-center pt-20">
         <div className="hero-content text-center max-w-4xl px-6">
-          <div className="badge inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600/20 to-cyan-600/20 border border-cyan-400/30 text-cyan-400 rounded-full text-sm font-medium backdrop-blur-sm mb-6 animate-bounce">
+          <div className="badge inline-flex items-center gap-2 px-4 py-2 glass text-cyan-300 rounded-full text-sm font-medium mb-6 animate-bounce">
             <Sparkles size={16} />
             <span>Full Stack Developer</span>
           </div>
-          <h2 className="hero-title text-6xl md:text-8xl font-bold leading-tight mb-6 bg-gradient-to-r from-white via-cyan-400 to-blue-600 bg-clip-text text-transparent">
+          <h2 className="hero-title text-6xl md:text-8xl font-display font-bold leading-tight mb-6 neon">
             Building the Future,<br />One Line at a Time
           </h2>
           <p className="hero-description text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
             Crafting AI-powered solutions that don't just work—they transform workflows, eliminate bottlenecks, and scale effortlessly.
           </p>
           <div className="hero-buttons flex justify-center gap-4 flex-wrap mb-12">
-            <a href="mailto:adarsh.workk09@gmail.com" className="btn btn-primary bg-gradient-to-r from-blue-600 to-cyan-600 px-8 py-3 rounded-lg font-medium flex items-center gap-2 hover:shadow-[0_10px_30px_rgba(34,211,238,0.5)] transition-all transform hover:scale-105">
+            <a href="mailto:adarsh.workk09@gmail.com" className="btn btn-primary glass px-8 py-3 rounded-lg font-medium flex items-center gap-2 hover:shadow-[0_10px_30px_rgba(0,245,255,0.12)] transition-all transform hover:scale-105 focus-ring">
               <Mail size={18} />
               <span>Let's Connect</span>
               <ChevronRight size={18} />
             </a>
-            <a href="https://github.com/Aadarshh09" target="_blank" rel="noopener noreferrer" className="btn btn-secondary bg-slate-800/50 border border-gray-700 px-8 py-3 rounded-lg font-medium flex items-center gap-2 hover:bg-slate-700/50 hover:border-cyan-400/50 transition-all transform hover:scale-105">
+            <a href="https://github.com/Aadarshh09" target="_blank" rel="noopener noreferrer" className="btn btn-secondary glass px-8 py-3 rounded-lg font-medium flex items-center gap-2 hover:shadow-[0_10px_30px_rgba(255,77,210,0.08)] transition-all transform hover:scale-105 focus-ring">
               <Github size={18} />
               <span>View Work</span>
             </a>
@@ -223,9 +240,9 @@ const App: React.FC = () => {
             {[
               ...socialLinks
             ].map((social, i) => (
-              <a key={i} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name} className="social-link p-3 bg-slate-800/50 border border-gray-700 rounded-lg text-cyan-400 hover:border-cyan-400/50 hover:bg-slate-700/50 transition-all">
+              <a key={i} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name} className="social-link p-3 glass rounded-lg text-cyan-400 hover:scale-110 transition-transform focus-ring">
                 {social.icon}
-              </a>
+              </a> 
             ))}
           </div>
         </div>
@@ -284,7 +301,7 @@ const App: React.FC = () => {
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 text-center">
                 {skills.map((skill, i) => (
-                    <div key={i} className="strength-card p-6 bg-slate-900/50 border border-cyan-400/20 rounded-xl hover:border-cyan-400/40 hover:bg-slate-800/50 transition-all transform hover:-translate-y-2">
+                    <div key={i} className="strength-card p-6 glass rounded-xl hover:scale-105 transition-transform">
                         <div className="text-cyan-400 mb-3 flex justify-center">{skill.icon}</div>
                         <h4 className="font-semibold text-lg text-white">{skill.name}</h4>
                     </div>
@@ -303,7 +320,7 @@ const App: React.FC = () => {
             <div className="flex flex-col md:flex-row justify-between mb-6">
               <div>
                 <h4 className="text-2xl font-bold text-white mb-1">Software Engineering Intern</h4>
-                <p className="text-cyan-400 font-medium text-lg">Xebia</p>
+                <p><a href="https://xebia.com" target="_blank" rel="noopener noreferrer" className="text-cyan-400 font-medium text-lg hover:underline">Xebia</a></p>
               </div>
               <span className="text-gray-400 mt-2 md:mt-0">Jun 2025 - Jul 2025</span>
             </div>
@@ -347,9 +364,16 @@ const App: React.FC = () => {
             </h3>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {projects.map((project, i) => (
-                    <div key={i} className="project-card flex flex-col p-6 bg-slate-900/50 border border-cyan-400/20 rounded-xl hover:border-cyan-400/40 transition-all transform hover:shadow-2xl hover:shadow-cyan-500/10 hover:-translate-y-2">
+                    <div key={i} className="project-card flex flex-col p-6 glass rounded-xl hover:shadow-[0_20px_60px_rgba(0,245,255,0.06)] transition-all transform hover:-translate-y-2 hover:scale-[1.02]">
                         <h4 className="text-xl font-bold text-white mb-2">{project.title}</h4>
                         <p className="text-gray-400 mb-4 flex-grow">{project.description}</p>
+                        {project.contributions && (
+                          <ul className="text-gray-300 mb-4 list-disc pl-5 space-y-2">
+                            {project.contributions.map((c, idx) => (
+                              <li key={idx} className="text-gray-300">{c}</li>
+                            ))}
+                          </ul>
+                        )}
                         <div className="flex flex-wrap gap-2 mb-4">
                             {project.tags.map(tag => (
                                 <span key={tag} className="tech-tag px-3 py-1 bg-cyan-400/10 text-cyan-400 text-xs font-medium rounded-full border border-cyan-400/20">
@@ -358,11 +382,11 @@ const App: React.FC = () => {
                             ))}
                         </div>
                         <div className="flex items-center gap-4 mt-auto pt-4 border-t border-slate-800">
-                            <a href={project.repo} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                            <a href={project.repo} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-cyan-400 transition-colors flex items-center gap-1.5 focus-ring">
                                 <Github size={16} />
                                 <span>Source</span>
                             </a>
-                            <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                            <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-cyan-400 transition-colors flex items-center gap-1.5 focus-ring">
                                 <ExternalLink size={16} />
                                 <span>Live Demo</span>
                             </a>

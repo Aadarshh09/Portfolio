@@ -1,25 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* Reset */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-    --slate-950: #020617;
-    --slate-900: #0f172a;
-    --slate-800: #1e293b;
-    --blue-950: #172554;
-    --blue-600: #2563eb;
-    --cyan-600: #0891b2;
-    --cyan-500: #06b6d4;
-    --cyan-400: #22d3ee;
-    --gray-700: #374151;
-    --gray-400: #9ca3af;
-    --gray-300: #d1d5db;
-    --white: #ffffff;
+    --bg-900: #0b1020;
+    --bg-800: #0f172a;
+    --neon-cyan: #00f5ff;
+    --neon-magenta: #ff4dd2;
+    --glass-01: rgba(255,255,255,0.04);
+    --glass-02: rgba(255,255,255,0.06);
+    --muted: #9ca3af;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: var(--slate-950);
-    color: var(--white);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(180deg, var(--bg-900) 0%, #050617 100%);
+    color: #ffffff;
     overflow-x: hidden;
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+    min-height: 100vh;
 }
+
+.bg-blob {
+    position: fixed;
+    inset: -20% -20% auto auto;
+    width: 800px;
+    height: 800px;
+    pointer-events: none;
+    filter: blur(120px);
+    opacity: 0.6;
+    z-index: -1;
+    background: radial-gradient(circle at 30% 30%, rgba(0,245,255,0.14), transparent 20%), radial-gradient(circle at 70% 70%, rgba(255,77,210,0.12), transparent 18%);
+    animation: float 14s ease-in-out infinite;
+}
+
+.glass {
+    background: var(--glass-01);
+    border: 1px solid var(--glass-02);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+}
+
+.neon {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px rgba(0,245,255,0.25), 0 0 30px rgba(0,245,255,0.06);
+}
+
+.focus-ring:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0,245,255,0.12);
+    border-radius: 8px;
+}
+
+/* Interactive / Motion */
+.btn, .glass {
+  transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms ease, opacity 220ms ease;
+  will-change: transform, box-shadow;
+}
+
+.btn:active { transform: translateY(1px) scale(.996); }
+
+.project-card {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 350ms cubic-bezier(.2,.9,.2,1), box-shadow 350ms ease;
+}
+
+.project-card:hover {
+  transform: perspective(1000px) translateZ(0) rotateX(0.6deg) rotateY(-1.2deg) scale(1.02);
+  box-shadow: 0 18px 50px rgba(2,6,23,0.6), 0 8px 30px rgba(0,245,255,0.04);
+}
+
+.social-link { transition: transform 200ms ease; }
+.social-link:focus { transform: scale(1.08); }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .bg-blob, .badge, .project-card, .btn, .glass { animation: none !important; transition: none !important; }
+}
+
+/* Layered background visuals */
+.bg-container {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-gradient {
+  position: absolute;
+  right: -20%;
+  top: -10%;
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(circle at 20% 20%, rgba(0,245,255,0.06), transparent 18%), radial-gradient(circle at 80% 80%, rgba(255,77,210,0.05), transparent 20%);
+  filter: blur(120px);
+  opacity: 0.6;
+  transform: translateZ(0);
+}
+
+.mouse-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: background 120ms linear;
+}
+
+.bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.01) 1px, transparent 1px);
+  background-size: 12px 12px;
+  opacity: 0.02;
+  z-index: -1;
+  pointer-events: none;
+}
+
+
