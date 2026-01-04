@@ -13,7 +13,7 @@ A modern, futuristic portfolio website showcasing my skills as a Full Stack Deve
 - 🎭 **Smooth Navigation** - Section-aware navigation with smooth scrolling
 
 
-   Then navigate to `http://localhost:8000` in your browser.
+   Then navigate to `http://localhost:5173` in your browser.
   
 
 ### GitHub Pages
